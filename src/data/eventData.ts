@@ -32,20 +32,6 @@ export const EVENT_DATA: EventData = {
   photoUrl: '/images/egor-photo.jpg',
 }
 
-export interface MenuPage {
-  id: number
-  label: string
-  src: string
-}
-
-export const MENU_PAGES: MenuPage[] = [
-  { id: 1, label: 'Коктейли', src: '/images/menu/1-bar.jpg' },
-  { id: 2, label: 'Вина', src: '/images/menu/2-wine.jpg' },
-  { id: 3, label: 'Чай и пиво', src: '/images/menu/3-drinks.jpg' },
-  { id: 4, label: 'Закуски и роллы', src: '/images/menu/4-snacks.jpg' },
-  { id: 5, label: 'Горячее и пицца', src: '/images/menu/5-hot.jpg' },
-]
-
 export function getStatusLabel(confirmed: boolean): string {
   return confirmed ? 'Ты в списке' : 'Жду тебя'
 }
