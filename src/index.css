@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-flip: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #080A0F;
+  background-image: linear-gradient(165deg, #080A0F 0%, #0D121D 55%, #111827 100%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth slide-up entrance from bottom */
+@keyframes cardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 76px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-card-mount {
+  animation: cardSlideUp 820ms var(--ease-silk) both;
+}
+
+/* Silky 3D card flip without forcing sibling height stretch */
+.flip-scene {
+  perspective: 1600px;
+  -webkit-perspective: 1600px;
+}
+
+.flip-stage {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition:
+    transform 780ms var(--ease-flip),
+    height 560ms var(--ease-flip);
+  will-change: transform;
+}
+
+.flip-stage.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.flip-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-mount {
+    animation: none !important;
+  }
+  .flip-stage {
+    transition: none !important;
+    transform: none !important;
+  }
+  .flip-stage.is-flipped {
+    transform: none !important;
+  }
+  .flip-face-front,
+  .flip-face-back {
+    transform: none !important;
+  }
+  .flip-stage.is-flipped .flip-face-front {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .flip-stage:not(.is-flipped) .flip-face-back {
+    opacity: 0;
+    visibility: hidden;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

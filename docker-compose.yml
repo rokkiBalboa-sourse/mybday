@@ -1,0 +1,18 @@
+services:
+  egor-bday-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: egor-bday-app
+    restart: unless-stopped
+    ports:
+      # Свободный локальный порт в стиле других bday-сайтов на сервере
+      # (3000 занят corgi-bday-app, 3021 — olya-bday-app, 8080 — nextcloud)
+      - "127.0.0.1:3022:80"
+    mem_limit: 64m
+    cpus: 0.25
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
