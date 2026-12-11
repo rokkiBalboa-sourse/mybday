@@ -37,6 +37,29 @@ body {
   animation: cardSlideUp 820ms var(--ease-silk) both;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes modalFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 260ms var(--ease-silk) both;
+}
+
 /* Silky 3D card flip without forcing sibling height stretch */
 .flip-scene {
   perspective: 1600px;

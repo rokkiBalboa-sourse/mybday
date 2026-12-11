@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { EventDetailScreen } from './components/espresso/EventDetailScreen'
+import { MenuModal } from './components/espresso/MenuModal'
 import { TicketScreen } from './components/espresso/TicketScreen'
 
 type Screen = 'detail' | 'ticket'
@@ -8,6 +9,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>('detail')
   const [confirmed, setConfirmed] = useState<boolean>(false)
   const [calendarSaved, setCalendarSaved] = useState<boolean>(false)
+  const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [stageHeight, setStageHeight] = useState<number | undefined>(undefined)
 
@@ -55,13 +57,14 @@ export function App() {
   }, [showToast])
 
   useEffect(() => {
+    if (menuOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') setScreen('ticket')
       else if (e.key === 'ArrowLeft') setScreen('detail')
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [menuOpen])
 
   useEffect(() => {
     return () => {
@@ -70,11 +73,12 @@ export function App() {
   }, [])
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (menuOpen) return
     touchStartX.current = e.touches[0]?.clientX ?? null
   }
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return
+    if (menuOpen || touchStartX.current === null) return
     const endX = e.changedTouches[0]?.clientX ?? touchStartX.current
     const delta = endX - touchStartX.current
     touchStartX.current = null
@@ -107,6 +111,7 @@ export function App() {
               <EventDetailScreen
                 confirmed={confirmed}
                 onGetTicket={handleGetTicket}
+                onOpenMenu={() => setMenuOpen(true)}
                 calendarSaved={calendarSaved}
                 onCalendarSaved={handleCalendarSaved}
               />
@@ -123,6 +128,7 @@ export function App() {
               <TicketScreen
                 confirmed={confirmed}
                 onBack={() => setScreen('detail')}
+                onOpenMenu={() => setMenuOpen(true)}
                 calendarSaved={calendarSaved}
                 onCalendarSaved={handleCalendarSaved}
               />
@@ -130,6 +136,8 @@ export function App() {
           </div>
         </div>
       </main>
+
+      <MenuModal open={menuOpen} onClose={() => setMenuOpen(false)} />
 
       {toastMessage && (
         <div

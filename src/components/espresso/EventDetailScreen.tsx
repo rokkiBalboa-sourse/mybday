@@ -1,11 +1,20 @@
 import React from 'react'
-import { ArrowUpRight, Calendar, Check, Gift, Heart, MapPin } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Calendar,
+  Check,
+  Gift,
+  Heart,
+  MapPin,
+  UtensilsCrossed,
+} from 'lucide-react'
 import { downloadCalendarEvent, EVENT_DATA } from '../../data/eventData'
 import { playApplePaySound } from '../../utils/applePaySound'
 
 interface EventDetailScreenProps {
   confirmed: boolean
   onGetTicket: () => void
+  onOpenMenu: () => void
   calendarSaved: boolean
   onCalendarSaved: () => void
 }
@@ -13,6 +22,7 @@ interface EventDetailScreenProps {
 export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
   confirmed,
   onGetTicket,
+  onOpenMenu,
   calendarSaved,
   onCalendarSaved,
 }) => {
@@ -184,15 +194,26 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
             <span>Я приду</span>
           </button>
 
-          <a
-            href={EVENT_DATA.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full h-11 rounded-full bg-[#1C2333] hover:bg-[#242D42] active:scale-[0.98] text-slate-100 border border-white/[0.10] text-sm font-medium inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150"
-          >
-            <MapPin className="w-4 h-4 text-blue-400 shrink-0" strokeWidth={1.75} />
-            <span>Открыть на картах</span>
-          </a>
+          <div className="grid grid-cols-[auto_1fr] gap-2">
+            <button
+              type="button"
+              onClick={onOpenMenu}
+              className="h-11 px-4 rounded-full bg-[#1C2333] hover:bg-[#242D42] active:scale-[0.98] text-slate-100 border border-white/[0.10] text-sm font-medium inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
+            >
+              <UtensilsCrossed className="w-4 h-4 text-blue-400 shrink-0" strokeWidth={1.75} />
+              <span>Меню</span>
+            </button>
+
+            <a
+              href={EVENT_DATA.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-11 px-4 rounded-full bg-[#1C2333] hover:bg-[#242D42] active:scale-[0.98] text-slate-100 border border-white/[0.10] text-sm font-medium inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150"
+            >
+              <MapPin className="w-4 h-4 text-blue-400 shrink-0" strokeWidth={1.75} />
+              <span className="truncate">Открыть на картах</span>
+            </a>
+          </div>
         </div>
       </div>
     </article>
